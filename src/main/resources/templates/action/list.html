@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Details de l'Action</title>
+  <style>
+    .alerte-objectif {
+      color: red;
+      font-weight: bold;
+      border: 1px solid red;
+      padding: 5px;
+    }
+    .objectif-atteint {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Les Action : <span th:text="${action.titre}"></span></h1>
+
+
+
+<h2>Liste des Actions</h2>
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Titre</th>
+    <th>Description</th>
+    <th>Date de creation</th>
+    <th>Prix</th>
+    <th>Etat</th>
+    <th>Les Dons</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="action : ${actions}">
+    <td th:text="${action.id}"></td>
+    <td th:text="${action.titre}"></td>
+    <td th:text="${action.description}"></td>
+    <td th:text="${action.date_creation}"></td>
+    <td th:text="${action.prix}"></td>
+    <td th:text="${action.etat}"></td>
+    <td></td>
+
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

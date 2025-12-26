@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des Dons</title>
+  <style>
+    /* Style standard */
+    .etat-normal {
+      color: green;
+      font-weight: bold;
+    }
+
+    /* Style demandé : cas où le montant collecté est inférieur à l'objectif */
+    .etat-insuffisant {
+      color: red;
+      background-color: #ffe6e6; /* Fond rouge clair */
+      border: 1px solid red;
+      padding: 5px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Détails de l'action : <span th:text="${action.titre}"></span></h1>
+
+  <div>
+    <p><strong>Description :</strong> <span th:text="${action.description}"></span></p>
+    <p><strong>Montant Objectif :</strong> <span th:text="${action.montant}"></span> DH</p>
+    <p><strong>Total Collecté :</strong> <span th:text="${totalCollecte}"></span> DH</p>
+
+    <p>
+      État de l'action :
+      <span th:text="${action.etat}"
+            th:class="${totalCollecte < action.montant} ? 'etat-insuffisant' : 'etat-normal'">
+                </span>
+    </p>
+  </div>
+
+  <hr>
+
+  <h2>Liste des Dons reçus</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titre du Don</th>
+      <th>Montant</th>
+      <th>Type</th>
+      <th>Donateur (ID)</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${dons}">
+      <td th:text="${d.id}"></td>
+      <td th:text="${d.titre}"></td>
+      <td th:text="${d.montant} + ' DH'"></td>
+      <td th:text="${d.type}"></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <br>
+  <a th:href="@{/Action}">Retour à la liste des actions</a>
+</div>
+
+</body>
+</html>
